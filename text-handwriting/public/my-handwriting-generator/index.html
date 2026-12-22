@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Text to My Own Handwriting Generator — Free, Private</title>
+  <meta name="description" content="Turn your own handwriting into a font. Print the sample sheet, photograph it, then type text in your writing and save as PDF or PNG. Free, no upload.">
+  <link rel="canonical" href="https://text-handwriting.example/my-handwriting-generator/">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+  <meta name="theme-color" content="#1f4fa3">
+  <meta property="og:site_name" content="HandWrite">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Text to My Own Handwriting Generator — Free, Private">
+  <meta property="og:description" content="Turn your own handwriting into a font. Print the sample sheet, photograph it, then type text in your writing and save as PDF or PNG. Free, no upload.">
+  <meta property="og:url" content="https://text-handwriting.example/my-handwriting-generator/">
+  <meta property="og:image" content="https://text-handwriting.example/assets/images/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="HandWrite — turn your own handwriting into a font">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Text to My Own Handwriting Generator — Free, Private">
+  <meta name="twitter:description" content="Turn your own handwriting into a font. Print the sample sheet, photograph it, then type text in your writing and save as PDF or PNG. Free, no upload.">
+  <meta name="twitter:image" content="https://text-handwriting.example/assets/images/og-image.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png">
+  <script>(function(){try{var t=JSON.parse(localStorage.getItem('hw:theme'));if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}catch(e){}})();</script>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../assets/css/themes.css">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+  <link rel="stylesheet" href="../assets/css/custom-handwriting.css">
+  <script src="../assets/js/vendor/jspdf.umd.min.js" defer></script>
+  <style>
+    .page h2 { margin-top: 28px; }
+    .studio-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 18px; align-items: start; }
+    @media (max-width: 860px) { .studio-grid { grid-template-columns: 1fr; } }
+    #studio-text { width: 100%; min-height: 220px; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 10px 0; }
+    #studio-canvas { border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+    #studio-status.ok { color: var(--ok); } #studio-status.err { color: var(--err); }
+    .steps-cards { counter-reset: s; }
+    .steps-cards article::before { counter-increment: s; content: counter(s); display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--acc); color: var(--accfg); font-weight: 700; margin-bottom: 6px; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://text-handwriting.example/#org",
+      "name": "HandWrite",
+      "url": "https://text-handwriting.example/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://text-handwriting.example/assets/images/icon-512.png"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://text-handwriting.example/#website",
+      "url": "https://text-handwriting.example/",
+      "name": "HandWrite",
+      "publisher": {
+        "@id": "https://text-handwriting.example/#org"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://text-handwriting.example/my-handwriting-generator/#webpage",
+      "url": "https://text-handwriting.example/my-handwriting-generator/",
+      "name": "Text to My Own Handwriting Generator — Free, Private",
+      "description": "Turn your own handwriting into a font. Print the sample sheet, photograph it, then type text in your writing and save as PDF or PNG. Free, no upload.",
+      "isPartOf": {
+        "@id": "https://text-handwriting.example/#website"
+      },
+      "inLanguage": "en",
+      "dateModified": "2026-12-20",
+      "breadcrumb": {
+        "@id": "https://text-handwriting.example/my-handwriting-generator/#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://text-handwriting.example/my-handwriting-generator/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://text-handwriting.example/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "My handwriting generator",
+          "item": "https://text-handwriting.example/my-handwriting-generator/"
+        }
+      ]
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://text-handwriting.example/my-handwriting-generator/#app",
+      "name": "Text to My Own Handwriting Generator",
+      "url": "https://text-handwriting.example/my-handwriting-generator/",
+      "description": "Turn your own handwriting into a font. Print the sample sheet, photograph it, then type text in your writing and save as PDF or PNG. Free, no upload.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (web browser)",
+      "browserRequirements": "Requires JavaScript and HTML5 canvas",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "publisher": {
+        "@id": "https://text-handwriting.example/#org"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to turn your own handwriting into a font",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "Print the sample sheet",
+          "text": "Print the free sample sheet (A4 or US Letter) at 100% scale."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Write and photograph",
+          "text": "Write each character once on the blue line with a dark pen, then photograph the sheet flat and well lit."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Check the preview",
+          "text": "Let the tool detect the frame and extract the 80 characters, and check the live preview."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Type and download",
+          "text": "Paste any text, choose paper and ink, then download a PDF or PNG in your handwriting."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://text-handwriting.example/my-handwriting-generator/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I convert text to my own handwriting for free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Print the free sample sheet, fill it in, upload a photo and the tool builds a personal handwriting font in your browser. There is no signup, no watermark and no limit on pages."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is my handwriting photo uploaded to a server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The photo is processed locally with the browser’s canvas, and the extracted characters are saved only in your browser’s local storage. Use the Delete button, or “Erase text and saved settings” on the main page, to remove them."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it work with cursive handwriting?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The sample sheet works best with print-style letters. Joined-up cursive can’t be split into separate characters reliably in a browser, so for cursive looks use one of the built-in cursive styles on the cursive text generator."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use a photo or PDF of writing I already did?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Choose “Use a sample I already wrote”, upload an image or PDF, and type the exact text it contains. It works for neat print handwriting with small gaps between letters."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which characters are included?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "All 26 uppercase and lowercase letters, the digits 0–9 and these symbols: . , ? ! - ' \" ( ) : ; / & @ # % + =. Anything else, such as accented letters, falls back to a default handwriting font."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I print the result or save it as a PDF?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Download a multi-page PDF at A4, US Letter or A5 size, or save pages as PNG images. Pages are images, so the text in the PDF isn’t selectable."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Please don’t forge anyone else’s writing — is that allowed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use this tool only with your own handwriting, or with permission. Don’t imitate another person’s handwriting or signature to deceive anyone."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <a class="logo" href="../"><span class="logo-text">Hand<span class="w">Write</span></span></a>
+  <div class="header-actions">
+    <nav class="header-nav" aria-label="Main navigation"><a href="../features/">Features</a><a href="../about/">About</a><a href="../contact/">Contact</a></nav>
+    <button id="theme-toggle" type="button" aria-label="Toggle dark mode">Dark mode</button>
+  </div>
+</header>
+
+<main class="page" style="max-width:1100px;margin:0 auto;padding:18px clamp(14px,3vw,32px) 40px">
+  <nav class="back" aria-label="Breadcrumb"><a href="../">Home</a> › My handwriting generator</nav>
+  <h1>Text to My Own Handwriting Generator</h1>
+  <p class="lead">Make a font from <strong>your own handwriting</strong> in about five minutes, then convert any typed text into your handwriting on ruled, grid or dotted paper — and download it as a PDF or PNG. It runs entirely in your browser: your photos and text are never uploaded.</p>
+
+  <section aria-labelledby="how">
+    <h2 id="how">How it works</h2>
+    <div class="cards steps-cards">
+      <article><h3>Print the sample sheet</h3><p>One page with 80 boxes: A–Z, a–z, 0–9 and common punctuation. A4 or US Letter PDF.</p></article>
+      <article><h3>Write and photograph</h3><p>Write each character once on the blue line, then take a flat, well-lit photo or scan of the page.</p></article>
+      <article><h3>Check the preview</h3><p>The tool finds the frame, cuts out every character and shows a live preview before you save.</p></article>
+      <article><h3>Type and download</h3><p>Paste any text, pick paper and ink, and download multi-page PDF or PNG in your handwriting.</p></article>
+    </div>
+  </section>
+
+  <section aria-labelledby="create">
+    <h2 id="create">Step 1 — Create your handwriting</h2>
+    <div class="chw-inline-host" id="wizard-host"></div>
+  </section>
+
+  <section id="studio" aria-labelledby="write" hidden>
+    <h2 id="write">Step 2 — Write with your handwriting</h2>
+    <div class="studio-grid">
+      <div>
+        <label for="studio-text"><b>Your text</b></label>
+        <textarea id="studio-text" maxlength="20000" spellcheck="true"></textarea>
+        <div class="row">
+          <label>Paper <select id="studio-paper"></select></label>
+          <label>Size <span id="studio-size-val">28</span> <input type="range" id="studio-size" min="16" max="48" value="28"></label>
+        </div>
+        <div class="row" id="studio-ink" role="group" aria-label="Ink colour"></div>
+        <div class="row">
+          <button class="primary" id="studio-pdf" type="button">Download PDF</button>
+          <button id="studio-png" type="button">Download PNG (page 1)</button>
+          <a href="../">Open the full editor →</a>
+        </div>
+        <p id="studio-status" role="status"></p>
+      </div>
+      <div>
+        <p><small id="studio-pages"></small></p>
+        <canvas id="studio-canvas" aria-label="Live preview of your handwriting"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="tips">
+    <h2 id="tips">Tips for the best result</h2>
+    <ul>
+      <li><strong>Use a dark, medium-tip pen</strong> (gel or ballpoint) on plain white paper. Pale pencil can fade out.</li>
+      <li><strong>Write in print, not joined-up cursive.</strong> Each character is stored separately, so letters must not touch the box edges.</li>
+      <li><strong>Sit every letter on the blue line.</strong> Descenders (g, j, p, q, y) hang below it — that is correct.</li>
+      <li><strong>Photograph in daylight, from straight above.</strong> Avoid shadows across the page and keep the whole black frame in view.</li>
+      <li>If a letter looks too faint or too bold in the preview, go back and move the <em>Ink threshold</em> slider, then extract again.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="faq">
+    <h2 id="faq">Frequently asked questions</h2>
+    <details><summary>Can I convert text to my own handwriting for free?</summary><p>Yes. Print the free sample sheet, fill it in, upload a photo and the tool builds a personal handwriting font in your browser. There is no signup, no watermark and no limit on pages.</p></details>
+    <details><summary>Is my handwriting photo uploaded to a server?</summary><p>No. The photo is processed locally with the browser’s canvas, and the extracted characters are saved only in your browser’s local storage. Use the Delete button, or “Erase text and saved settings” on the main page, to remove them.</p></details>
+    <details><summary>Does it work with cursive handwriting?</summary><p>The sample sheet works best with print-style letters. Joined-up cursive can’t be split into separate characters reliably in a browser, so for cursive looks use one of the built-in cursive styles on the <a href="../cursive-text-generator/">cursive text generator</a>.</p></details>
+    <details><summary>Can I use a photo or PDF of writing I already did?</summary><p>Yes. Choose “Use a sample I already wrote”, upload an image or PDF, and type the exact text it contains. It works for neat print handwriting with small gaps between letters.</p></details>
+    <details><summary>Which characters are included?</summary><p>All 26 uppercase and lowercase letters, the digits 0–9 and these symbols: . , ? ! - ' " ( ) : ; / &amp; @ # % + =. Anything else, such as accented letters, falls back to a default handwriting font.</p></details>
+    <details><summary>Can I print the result or save it as a PDF?</summary><p>Yes. Download a multi-page PDF at A4, US Letter or A5 size, or save pages as PNG images. Pages are images, so the text in the PDF isn’t selectable.</p></details>
+    <details><summary>Please don’t forge anyone else’s writing — is that allowed?</summary><p>Use this tool only with your own handwriting, or with permission. Don’t imitate another person’s handwriting or signature to deceive anyone.</p></details>
+  </section>
+
+  <p>More tools: <a href="../">Text to handwriting converter</a> · <a href="../text-to-handwriting-pdf/">Text to handwriting PDF</a> · <a href="../handwriting-practice-sheet-generator/">Handwriting practice sheets</a> · <a href="../printable-lined-paper-generator/">Printable lined paper</a></p>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-row">
+    <a class="logo footer-logo" href="../">Hand<span>Write</span></a>
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a href="../features/">Features</a><a href="../about/">About</a><a href="../contact/">Contact</a>
+      <a href="../privacy-policy/">Privacy</a><a href="../terms/">Terms</a><a href="../disclaimer/">Disclaimer</a>
+    </nav>
+  </div>
+  <p class="footer-copy">© 2026 HandWrite · Free text to handwriting converter · Runs entirely in your browser</p>
+</footer>
+
+<script type="module">
+  import { initTheme, toggleTheme } from '../assets/js/themes.js';
+  import { initStudio } from '../assets/js/handwriting-studio.js';
+  initTheme();
+  document.getElementById('theme-toggle').addEventListener('click', toggleTheme);
+  initStudio().catch((e) => console.error('Studio failed to start', e));
+</script>
+</body>
+</html>
