@@ -1,0 +1,26 @@
+@media (max-width:860px){
+  .header-nav{display:none}
+  .hero .inner{padding:20px clamp(20px,6vw,34px) 16px}
+  main#tool{grid-template-columns:minmax(0,1fr);padding-top:10px}
+  .tabs{display:flex}
+  main#tool[data-tab="edit"] .preview-col{display:none}
+  main#tool[data-tab="preview"] .panel{display:none}
+  main#tool > .preview-col{position:static;max-height:none}
+  .preview-pages{max-height:none}
+  .toolbar{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom,0px));border-radius:18px;padding:8px;gap:6px}
+  .toolbar button{padding:7px 11px;font-size:13px}
+  .settings-grid{grid-template-columns:1fr}
+  textarea{min-height:220px}
+  .font-gallery{max-height:280px}
+}
+@media (max-width:480px){
+  .hero h1{font-size:28px}
+  .hero .lead{display:none}
+  .header-actions{gap:6px}
+  .logo{font-size:19px}
+  .cards{grid-template-columns:1fr}
+}
+@media (min-width:861px){
+  textarea{min-height:340px}
+  .preview-col .preview-pages{flex:1;min-height:0}
+}
