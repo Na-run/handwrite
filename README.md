@@ -1,40 +1,41 @@
-# HandWrite – Free Online Text to Handwriting Converter
+# HandWrite — Text to Handwriting Converter
 
-**Turn typed text into beautiful handwritten pages with HandWrite.**
+Free browser-based converter: typed text → handwritten pages on ruled/grid/dotted paper → PNG, ZIP, PDF, print.
+Includes **My handwriting**: turn a photo of your own writing into a font (all in the browser).
 
-HandWrite is a free online text to handwriting converter that transforms digital text into handwritten notes using a variety of handwriting styles and paper backgrounds. Create personalized handwritten pages, use your own handwriting, and export your work as PDF or PNG — all directly in your browser.
+## Run locally
+Do NOT double-click `index.html` (ES modules are blocked on `file://`). Serve `public/`:
 
-## Features
+    npm run dev                          # http://localhost:5173
+    # or: cd public && python3 -m http.server 5173
 
-- **Text to Handwriting Converter:** Convert typed text into natural-looking handwritten pages.
-- **Multiple Handwriting Styles:** Choose from a variety of handwriting styles to create the look you want.
-- **Your Own Handwriting:** Create a personalized handwriting style using your own handwriting sample.
-- **Handwritten Notes Generator:** Turn digital text into printable handwritten notes.
-- **PDF Export:** Download your handwritten pages as PDF files.
-- **PNG Export:** Save handwritten pages as high-quality PNG images.
-- **Custom Paper Backgrounds:** Choose ruled, grid, dotted, or plain paper.
-- **Multiple Page Sizes:** Create pages in A4, US Letter, and A5 formats.
-- **Multi-Page Support:** Convert longer text into multiple handwritten pages.
-- **Cursive Text Generator:** Create text using cursive handwriting styles.
-- **Handwriting Practice Sheets:** Generate printable sheets for handwriting practice.
-- **Printable Lined Paper:** Create lined paper for notes, writing, and practice.
-- **Browser-Based Experience:** Create and export handwritten pages without installing software.
+    npm test                             # unit tests (pagination, glyph utils)
 
-## What Can You Create with HandWrite?
+## Before launch (3 things)
+1. `npm run set-domain -- https://your-domain.com you@your-domain.com`
+   Replaces `https://text-handwriting.example` (canonicals, OG, JSON-LD, sitemap, robots, llms.txt)
+   and `{{CONTACT_EMAIL}}` on /contact/.
+2. Deploy: `npx wrangler login && npx wrangler pages deploy` (Cloudflare Pages; `_headers` and `_redirects` are honoured).
+3. Submit `https://your-domain.com/sitemap.xml` in Google Search Console and Bing Webmaster Tools.
 
-- Handwritten notes from typed text
-- Printable handwritten assignments
-- Personalized letters and messages
-- Digital handwritten study notes
-- Custom handwriting pages
-- Cursive text designs
-- Handwriting practice sheets
-- Printable notebook paper
+## URL structure
+Clean directory URLs (`/about/`, `/my-handwriting-generator/`). Old `/pages/*.html` URLs 301-redirect via `public/_redirects`.
 
-## Privacy
+## My handwriting (how it works)
+- `assets/js/glyph-utils.js` — perspective (homography) warp, lighting normalisation, connected components, ink isolation, auto-detect of the sheet frame.
+- `assets/js/custom-handwriting.js` — saved glyph set (localStorage), measuring/drawing with ink-colour tinting, template extraction.
+- `assets/js/sample-handwriting.js` — "use a sample I already wrote" (photo/scan/PDF + typed text).
+- `assets/js/custom-handwriting-ui.js` — wizard (modal on the main page, inline on `/my-handwriting-generator/`).
+- `assets/js/handwriting-studio.js` — editor + export on `/my-handwriting-generator/`.
+- Printable sheet: `/my-handwriting-generator/sample-sheet/` (10×8 grid, 80 characters, A4/Letter PDF). The cell geometry constants in `glyph-utils.js` (`CELL`) must match the sheet's CSS/PDF drawing.
 
-HandWrite is designed to process handwriting creation directly in your browser. Custom handwriting samples are processed locally, and custom handwriting data may be stored in your browser. Your handwriting creation workflow does not require creating an account.
+## Self-hosted assets (no third-party requests)
+- Fonts: `assets/fonts/` (woff2 from @fontsource, latin / latin-ext / cyrillic subsets, SIL OFL 1.1 / Apache 2.0). Regenerate by installing the `@fontsource/*` packages and copying files + `fonts.css`.
+- jsPDF 2.5.1 and PDF.js 3.11.174: `assets/js/vendor/`.
 
----
-
-**HandWrite — Make your typed words look handwritten.**
+## Known limitations
+- PDF pages are images (text not selectable).
+- Joined-up cursive cannot be split into letters; the sample sheet and "sample" mode are for print-style handwriting.
+- One image per character (repeated letters are identical apart from a tiny rotation/offset wobble).
+- Canvas `letterSpacing` needs Chrome 99+/Firefox 110+/Safari 16.4+.
+- UI is translated into 6 languages; long-form SEO copy and the handwriting wizard are English only.

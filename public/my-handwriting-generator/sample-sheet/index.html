@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Printable Handwriting Sample Sheet (A4 &amp; US Letter) — HandWrite</title>
+  <meta name="description" content="Printable handwriting sample sheet: write each letter, number and symbol once, photograph it and turn your own handwriting into a font. A4 and US Letter PDF.">
+  <meta name="robots" content="noindex,follow">
+  <link rel="canonical" href="https://text-handwriting.example/my-handwriting-generator/sample-sheet/">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#1f4fa3">
+  <style>
+    @page { size: A4; margin: 10mm; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #222; padding: 14px; background: #fff;
+           -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .wrap { width: min(170mm, 100%); margin: 0 auto; }
+    .sheet-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 4mm; }
+    h1 { margin: 0 0 2mm; font-size: 15pt; }
+    ol { margin: 0; padding-left: 5mm; font-size: 9pt; line-height: 1.45; }
+    .actions { display: flex; flex-direction: column; gap: 6px; }
+    .btn { font: 600 10pt system-ui; background: #1f4fa3; color: #fff; border: 0; border-radius: 6px; padding: 8px 14px; cursor: pointer; white-space: nowrap; text-decoration: none; text-align: center; }
+    .btn.alt { background: #fff; color: #1f4fa3; border: 1px solid #1f4fa3; }
+    .back { font-size: 10pt; margin: 0 0 8px; }
+    /* 10 x 8 grid. Cell = 17 x 24 mm. Guides are deliberately pale so the
+       converter can tell them apart from pen ink. */
+    .sheet-grid { display: grid; grid-template-columns: repeat(10, 1fr); grid-template-rows: repeat(8, 1fr);
+      width: 100%; aspect-ratio: 170 / 192; border: 0.6mm solid #000; break-inside: avoid; }
+    .sheet-cell { position: relative; overflow: hidden; border-right: 0.2mm solid #cfcfcf; border-bottom: 0.2mm solid #cfcfcf; }
+    .sheet-cell:nth-child(10n) { border-right: 0; }
+    .sheet-cell:nth-child(n+71) { border-bottom: 0; }
+    .sheet-cell::before { content: ""; position: absolute; left: 0; right: 0; top: 38%; border-top: 0.2mm dashed #d6e0ee; }
+    .sheet-cell::after  { content: ""; position: absolute; left: 0; right: 0; top: 70%; border-top: 0.3mm solid #a9c2e6; }
+    .sheet-label { position: absolute; top: 0.8mm; left: 1mm; font-size: 6.5pt; font-weight: 700; color: #aaa; line-height: 1; }
+    @media print {
+      body { padding: 0; }
+      .wrap { width: 170mm; }
+      .actions, .back { display: none; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <p class="back"><a href="../">← Back to the handwriting generator</a></p>
+  <div class="sheet-header">
+    <div>
+      <h1>Handwriting sample sheet</h1>
+      <ol>
+        <li>Print at <strong>100% scale</strong> (no “fit to page”) or download the PDF.</li>
+        <li>Write each character <strong>once, in print</strong>, with a dark pen, sitting on the <strong>blue line</strong>.</li>
+        <li>Keep inside the box. Don’t touch the black frame.</li>
+        <li>Photograph or scan the sheet flat, in good light, <strong>whole black frame visible</strong>.</li>
+      </ol>
+    </div>
+    <div class="actions">
+      <button class="btn" type="button" id="pdf-a4">PDF (A4)</button>
+      <button class="btn alt" type="button" id="pdf-letter">PDF (US Letter)</button>
+      <button class="btn alt" type="button" onclick="window.print()">Print…</button>
+    </div>
+  </div>
+  <div class="sheet-grid" id="sheet-grid" role="img" aria-label="Grid of 80 boxes, one per character"></div>
+</div>
+
+<script src="../../assets/js/vendor/jspdf.umd.min.js"></script>
+<script>
+  const ROWS = ['ABCDEFGHIJ','KLMNOPQRST','UVWXYZabcd','efghijklmn','opqrstuvwx','yz01234567','89.,?!-\'"(','):;/&@#%+='];
+  const CHARS = ROWS.flatMap(r => [...r]);
+
+  const grid = document.getElementById('sheet-grid');
+  CHARS.forEach(ch => {
+    const cell = document.createElement('div');
+    cell.className = 'sheet-cell';
+    const label = document.createElement('span');
+    label.className = 'sheet-label';
+    label.textContent = ch;
+    cell.appendChild(label);
+    grid.appendChild(cell);
+  });
+
+  // Exact-scale PDF (vector), so it prints at 170 x 192 mm whatever the browser does.
+  function makePdf(format) {
+    const { jsPDF } = window.jspdf;
+    const [pw, ph] = format === 'letter' ? [215.9, 279.4] : [210, 297];
+    const pdf = new jsPDF({ unit: 'mm', format: [pw, ph] });
+    const gw = 170, gh = 192, x0 = (pw - gw) / 2, y0 = ph - gh - 14;
+    const cw = gw / 10, ch = gh / 8;
+
+    pdf.setFont('helvetica', 'bold'); pdf.setFontSize(15); pdf.setTextColor(34);
+    pdf.text('Handwriting sample sheet', x0, 16);
+    pdf.setFont('helvetica', 'normal'); pdf.setFontSize(9);
+    const tips = [
+      '1. Print at 100% scale (no "fit to page").',
+      '2. Write each character once, in print, with a dark pen, sitting on the blue line.',
+      '3. Keep inside the box and do not touch the black frame.',
+      '4. Photograph or scan the sheet flat, in good light, whole black frame visible.',
+    ];
+    tips.forEach((t, i) => pdf.text(t, x0, 23 + i * 4.6));
+
+    pdf.setLineWidth(0.2); pdf.setDrawColor(207);
+    for (let i = 1; i < 10; i++) pdf.line(x0 + i * cw, y0, x0 + i * cw, y0 + gh);
+    for (let j = 1; j < 8; j++) pdf.line(x0, y0 + j * ch, x0 + gw, y0 + j * ch);
+    pdf.setLineWidth(0.15); pdf.setDrawColor(214, 224, 238); pdf.setLineDashPattern([0.8, 0.8], 0);
+    for (let j = 0; j < 8; j++) pdf.line(x0, y0 + j * ch + ch * 0.38, x0 + gw, y0 + j * ch + ch * 0.38);
+    pdf.setLineDashPattern([], 0);
+    pdf.setLineWidth(0.3); pdf.setDrawColor(169, 194, 230);
+    for (let j = 0; j < 8; j++) pdf.line(x0, y0 + j * ch + ch * 0.70, x0 + gw, y0 + j * ch + ch * 0.70);
+
+    pdf.setFont('helvetica', 'bold'); pdf.setFontSize(6.5); pdf.setTextColor(170);
+    CHARS.forEach((c, i) => pdf.text(c, x0 + (i % 10) * cw + 1, y0 + Math.floor(i / 10) * ch + 3));
+
+    pdf.setLineWidth(0.6); pdf.setDrawColor(0);
+    pdf.rect(x0, y0, gw, gh);
+    pdf.save(`handwriting-sample-sheet-${format}.pdf`);
+  }
+  document.getElementById('pdf-a4').onclick = () => makePdf('a4');
+  document.getElementById('pdf-letter').onclick = () => makePdf('letter');
+</script>
+</body>
+</html>
